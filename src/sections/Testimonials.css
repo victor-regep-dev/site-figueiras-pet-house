@@ -1,0 +1,208 @@
+.testimonials-section {
+    padding: var(--space-20) 0;
+    background-color: var(--color-primary-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bolhas de background */
+.testimonials-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 80% 20%, rgba(91, 190, 201, 0.4), transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(244, 178, 58, 0.2), transparent 40%);
+    pointer-events: none;
+}
+
+.testimonials-header {
+    margin-bottom: var(--space-12);
+    position: relative;
+    z-index: 10;
+}
+
+.google-badge-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+}
+
+.google-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    padding: var(--space-2) var(--space-8);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: var(--text-sm);
+}
+
+.testimonials-subtitle {
+    color: var(--color-primary-ultra);
+    font-size: var(--text-lg);
+}
+
+/* CAROUSEL */
+.carousel-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--space-12);
+    z-index: 10;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    padding: var(--space-4) 0;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-slide {
+    min-width: 100%;
+    padding: 0 var(--space-4);
+}
+
+.testimonial-card {
+    padding: var(--space-8);
+    border-radius: var(--radius-xl);
+    text-align: left;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: var(--space-4);
+}
+
+.testimonial-text {
+    color: var(--color-white);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: var(--space-8);
+    flex-grow: 1;
+}
+
+.testimonial-author-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-accent);
+    color: var(--color-gray-900);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xl);
+}
+
+.author-name {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    margin-bottom: 2px;
+}
+
+.pet-info {
+    color: var(--color-primary-light);
+    font-size: var(--text-sm);
+}
+
+/* NAVIGATION */
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    z-index: 20;
+}
+
+.carousel-nav-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary-light);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-nav-btn.prev {
+    left: 0;
+}
+
+.carousel-nav-btn.next {
+    right: 0;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.dot.active {
+    background: var(--color-accent);
+    width: 32px;
+    border-radius: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .carousel-wrapper {
+        padding: 0;
+    }
+
+    .carousel-nav-btn {
+        display: none;
+        /* Hide arrows on mobile, rely on dots/swipe */
+    }
+
+    .testimonial-card {
+        padding: var(--space-6);
+    }
+
+    .testimonial-text {
+        font-size: var(--text-base);
+    }
+}

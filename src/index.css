@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* CORES PRIMÁRIAS */
+  --color-primary: #3C9DA8;       /* Turquesa Pet Care */
+  --color-primary-dark: #2B7C84;  /* Turquesa Profundo */
+  --color-primary-light: #5BBEC9; /* Turquesa Claro */
+  --color-primary-ultra: #E8F7F9; /* Turquesa Suavíssimo (fundos) */
+
+  /* CORES DE DESTAQUE */
+  --color-accent: #F4B23A;        /* Amarelo Dourado */
+  --color-accent-light: #FFD27A;  /* Amarelo Suave */
+  --color-accent-dark: #D4922A;   /* Dourado Escuro */
+  --color-accent-glow: #FFF3D6;   /* Dourado Ultra Suave (fundos) */
+
+  /* NEUTROS */
+  --color-white: #FFFFFF;
+  --color-gray-50: #F5F7F8;       /* Fundo Suave */
+  --color-gray-100: #EAECEF;
+  --color-gray-300: #C4C9D0;
+  --color-gray-500: #8A919C;
+  --color-gray-700: #4A5260;
+  --color-gray-900: #1E2330;      /* Texto principal */
+
+  /* SEMÂNTICAS */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-whatsapp: #25D366;
+
+  /* FONTES */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-accent: 'Nunito', sans-serif;
+
+  /* ESCALAS */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  --text-7xl: 4.5rem;    /* 72px */
+
+  /* SPACING */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* BORDER RADIUS */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-2xl: 48px;
+  --radius-full: 9999px;
+
+  /* SOMBRAS */
+  --shadow-sm: 0 2px 8px rgba(60,157,168,0.08);
+  --shadow-md: 0 8px 24px rgba(60,157,168,0.15);
+  --shadow-lg: 0 16px 48px rgba(60,157,168,0.20);
+  --shadow-xl: 0 32px 80px rgba(60,157,168,0.25);
+  --shadow-glow: 0 0 40px rgba(60,157,168,0.35);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  /* HEADER EFEITO */
+  --header-height: 80px;
+}
+
+/* RESET GLOBAL */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-gray-900);
+  background-color: var(--color-gray-50);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* CURSOR PATINHA CUSTOMIZADO */
+/* Quando necessário usar a patinha como cursor: 
+   cursor: url('/path-to-patinha.png'), pointer;
+*/
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* UTILS */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-8);
+  }
+}
+
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+/* ANIMAÇÕES GLOBAIS */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.animate-pulse-whatsapp {
+  animation: pulse-glow 2s infinite;
+}
+
+/* GLASSMORPHISM */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-glass);
+}
+.glass-dark {
+  background: rgba(30, 35, 48, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-glass);
+}
+
+/* SKELETON LOADING */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(to right, var(--color-gray-100) 4%, var(--color-gray-50) 25%, var(--color-gray-100) 36%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ONDAS SVG INFERIORES E SUPERIORES */
+.wave-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider.bottom { bottom: 0; }
+.wave-divider.top { top: 0; transform: rotate(180deg); }
+.wave-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 50px;
+}
+@media (min-width: 768px) {
+  .wave-divider svg { height: 100px; }
+}
+
+/* FORMAS ORGÂNICAS (BLOB SHAPES) */
+.blob-shape {
+  position: absolute;
+  filter: blur(80px);
+  z-index: 0;
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* RESPONSIVIDADE TOUCH-FRIENDLY */
+@media (max-width: 768px) {
+  a, button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

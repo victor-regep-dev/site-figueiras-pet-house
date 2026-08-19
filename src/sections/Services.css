@@ -1,0 +1,172 @@
+.services-section {
+    padding: var(--space-20) 0;
+    background-color: var(--color-gray-50);
+    position: relative;
+}
+
+.services-header {
+    margin-bottom: var(--space-16);
+    opacity: 0;
+}
+
+.section-label-center {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-4);
+    position: relative;
+}
+
+.section-label-center::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background-color: var(--color-accent);
+}
+
+.services-subtitle {
+    color: var(--color-gray-500);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-8);
+}
+
+.service-card {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--color-gray-100);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+}
+
+.service-card.pop-in {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl), 0 0 40px rgba(60, 157, 168, 0.1);
+    border-color: rgba(60, 157, 168, 0.2);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-icon {
+    width: 64px;
+    height: 64px;
+    background-color: var(--color-primary-ultra);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-6);
+    transition: all 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: rotate(10deg) scale(1.1);
+    box-shadow: 0 8px 16px rgba(60, 157, 168, 0.3);
+}
+
+.service-title {
+    font-size: var(--text-xl);
+    color: var(--color-gray-900);
+    margin-bottom: var(--space-3);
+}
+
+.service-desc {
+    color: var(--color-gray-500);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    margin-bottom: var(--space-8);
+    flex-grow: 1;
+}
+
+.service-btn-wrapper {
+    margin-top: auto;
+    overflow: hidden;
+    height: 48px;
+    position: relative;
+}
+
+.service-btn {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+.service-card:hover .service-btn {
+    bottom: 0;
+    opacity: 1;
+}
+
+/* Em mobile o botão de agendar no card deve aparecer sempre ou ter interação fácil */
+@media (max-width: 1024px) {
+    .service-btn {
+        bottom: 0;
+        opacity: 1;
+        position: relative;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-section {
+        padding: var(--space-12) 0;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .service-card {
+        padding: var(--space-6);
+    }
+
+    .service-icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: var(--space-4);
+    }
+}

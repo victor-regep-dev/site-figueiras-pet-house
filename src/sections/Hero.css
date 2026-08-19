@@ -1,0 +1,487 @@
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* 120px = header height (80px) + extra spacing (40px) para o badge ficar abaixo do logo */
+    padding-top: 120px;
+    padding-bottom: 200px;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center 20%;
+    z-index: -2;
+    /* Parallax subtil adicionado no scroll via React ou apenas fixo pra performance */
+    background-attachment: fixed;
+}
+
+.hero-gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(43, 124, 132, 0.85) 0%, rgba(60, 157, 168, 0.6) 100%);
+    z-index: -1;
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: var(--color-white);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-bottom: var(--space-6);
+    opacity: 0;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: var(--space-6);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    opacity: 0;
+}
+
+.text-highlight {
+    color: var(--color-accent-light);
+    text-shadow: 0 4px 20px rgba(244, 178, 58, 0.4);
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.6;
+    margin-bottom: var(--space-8);
+    opacity: 0;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 540px;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: var(--space-4);
+    opacity: 0;
+    flex-wrap: wrap;
+}
+
+.btn-agendar-hero {
+    border: 2px solid var(--color-primary);
+}
+
+.btn-services-hero {
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.btn-services-hero:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--color-white);
+}
+
+/* FLOATING CARDS */
+.hero-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    opacity: 1;
+    /* managed by opacity in children */
+}
+
+.glass-card-pop {
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 16px 32px rgba(30, 35, 48, 0.15);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    color: var(--color-gray-900);
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card-pop.pop-in {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.glass-card-pop:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(30, 35, 48, 0.2);
+    border-color: var(--color-primary-light);
+}
+
+.card-1 {
+    transform-origin: right center;
+    margin-left: 0;
+}
+
+.card-2 {
+    transform-origin: right center;
+    margin-left: -40px;
+}
+
+.card-3 {
+    transform-origin: right center;
+    margin-left: 0;
+}
+
+.card-icon-wrapper {
+    background: var(--color-primary-ultra);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fill-gold {
+    fill: var(--color-accent);
+}
+
+.icon-primary {
+    color: var(--color-primary);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-base);
+    margin-bottom: 2px;
+}
+
+.card-subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-gray-500);
+}
+
+/* PARTICLES */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 10px var(--color-accent-light);
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* Generate 15 distinct particles with CSS pseudo loop equivalence */
+.particle:nth-child(even) {
+    width: 4px;
+    height: 4px;
+}
+
+.particle:nth-child(odd) {
+    width: 6px;
+    height: 6px;
+}
+
+/* In a real project you might generate these dynamically. Here we just hardcode a few starting positions */
+.particle-0 {
+    left: 10%;
+    animation: floatParticle 8s infinite 0s linear;
+}
+
+.particle-1 {
+    left: 25%;
+    animation: floatParticle 12s infinite 2s linear;
+}
+
+.particle-2 {
+    left: 40%;
+    animation: floatParticle 9s infinite 4s linear;
+}
+
+.particle-3 {
+    left: 55%;
+    animation: floatParticle 11s infinite 1s linear;
+}
+
+.particle-4 {
+    left: 70%;
+    animation: floatParticle 10s infinite 3s linear;
+}
+
+.particle-5 {
+    left: 85%;
+    animation: floatParticle 14s infinite 5s linear;
+}
+
+.particle-6 {
+    left: 15%;
+    animation: floatParticle 7s infinite 6s linear;
+}
+
+/* ...and so on. The visual effect will be there * /
+
+/* PAWS SVG CONTAINER */
+.paws-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.paw-svg {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    color: rgba(255, 255, 255, 0.1);
+    /* Brancas sutis */
+}
+
+.paw-0 {
+    top: 20%;
+    left: 10%;
+    animation-duration: 8s !important;
+    transform: rotate(15deg);
+}
+
+.paw-1 {
+    top: 60%;
+    left: 15%;
+    animation-duration: 12s !important;
+    animation-delay: 2s !important;
+    transform: rotate(-25deg);
+}
+
+.paw-2 {
+    top: 30%;
+    right: 15%;
+    animation-duration: 10s !important;
+    animation-delay: 1s !important;
+    transform: rotate(45deg);
+}
+
+.paw-3 {
+    top: 75%;
+    right: 25%;
+    animation-duration: 9s !important;
+    animation-delay: 5s !important;
+    transform: rotate(-10deg);
+}
+
+.paw-4 {
+    top: 15%;
+    right: 40%;
+    width: 32px;
+    height: 32px;
+    animation-duration: 14s !important;
+    transform: rotate(30deg);
+}
+
+.paw-5 {
+    top: 80%;
+    left: 40%;
+    width: 64px;
+    height: 64px;
+    animation-duration: 15s !important;
+    transform: rotate(-45deg);
+    opacity: 0.05;
+}
+
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--space-12);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-white);
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    opacity: 1;
+}
+
+.scroll-text {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.mouse-icon {
+    width: 24px;
+    height: 36px;
+    border: 2px solid var(--color-white);
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+    animation: scroll-wheel 1.5s infinite;
+}
+
+@keyframes scroll-wheel {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(12px);
+        opacity: 0;
+    }
+}
+
+.arrow-down {
+    animation: pulse-arrow 2s infinite;
+    color: var(--color-accent);
+}
+
+@keyframes pulse-arrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .hero-content {
+        max-width: 60%;
+    }
+
+    .glass-card-pop {
+        padding: var(--space-3) var(--space-4);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content-wrapper {
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-12);
+        text-align: center;
+        /* Afastar conteúdo do topo para o badge não ficar sobre o logo do header */
+        padding-top: var(--space-12);
+    }
+
+    .hero-badge {
+        margin: 0 auto var(--space-6);
+    }
+
+    .hero-content {
+        max-width: 100%;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-ctas {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        padding: 0 var(--space-4);
+    }
+
+    .btn-agendar-hero,
+    .btn-services-hero {
+        width: 100%;
+    }
+
+    .hero-cards-container {
+        display: none;
+    }
+
+    .scroll-indicator {
+        bottom: var(--space-16);
+    }
+}

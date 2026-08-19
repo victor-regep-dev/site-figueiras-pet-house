@@ -1,0 +1,304 @@
+.ozone-page {
+    background-color: var(--color-gray-50);
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.ozone-header {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    padding: 120px 0 60px;
+    color: white;
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.ozone-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.ozone-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ozone-content {
+    margin-top: -40px;
+    position: relative;
+    z-index: 10;
+}
+
+.ozone-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    background: white;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 992px) {
+    .ozone-grid {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 60px;
+        gap: 60px;
+    }
+}
+
+.ozone-text-section h2 {
+    color: var(--color-primary-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.ozone-text-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--color-accent);
+    border-radius: 2px;
+}
+
+.ozone-text-section h2:first-child {
+    margin-top: 0;
+}
+
+.ozone-text-section h3 {
+    color: var(--color-gray-800);
+    font-size: 1.2rem;
+    margin: 25px 0 10px;
+}
+
+.ozone-text-section p {
+    color: var(--color-gray-600);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.ozone-text-section strong {
+    color: var(--color-primary-dark);
+}
+
+.ozone-actions {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--color-gray-100);
+}
+
+.btn-agenda-aqui {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .btn-agenda-aqui {
+        width: auto;
+    }
+}
+
+.ozone-image-wrapper {
+    position: relative;
+    border-radius: 20px;
+    /* overflow: hidden; */ /* Removing this so the floating badge isn't cut off */
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    margin-bottom: 50px;
+}
+
+.ozone-hero-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.floating-badge-ozone {
+    position: absolute;
+    bottom: -50px;
+    right: -5px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transform: scale(0.9);
+}
+
+@media (min-width: 992px) {
+    .floating-badge-ozone {
+        bottom: -50px;
+        right: 15px;
+        transform: scale(1);
+    }
+}
+
+/* OZONE PHOTO GALLERY (Now in sidebar) */
+.ozone-photo-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px; /* Reduced margin */
+    /* Remove border-top as it's now in the sidebar */
+    padding-top: 0;
+}
+
+.ozone-gallery-img {
+    width: 100%;
+    height: 140px; /* Reduced height for sidebar fit */
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ozone-gallery-img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 600px) {
+    .ozone-photo-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* LIGHTBOX (Consistent with Gallery) */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: lightbox-fade-in 0.25s ease;
+}
+
+@keyframes lightbox-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    animation: lightbox-zoom-in 0.25s ease;
+}
+
+@keyframes lightbox-zoom-in {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.lightbox-caption {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10000;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10000;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-prev { left: 16px; }
+.lightbox-next { right: 16px; }
+
+@media (max-width: 600px) {
+    .lightbox-nav { display: none; }
+    .lightbox-img { max-height: 75vh; }
+}
+
